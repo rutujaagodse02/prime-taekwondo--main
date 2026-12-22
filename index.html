@@ -831,7 +831,7 @@
 
     .contact-grid {
       display: grid;
-      grid-template-columns: .85fr 1.15fr;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 16px
     }
 
@@ -885,6 +885,17 @@
 
     .contact-call:hover {
       background: linear-gradient(135deg, #3398ff, #0057d9)
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px
+    }
+
+    .contact-actions .contact-call {
+      margin-top: 0
     }
 
     .gallery-section {
@@ -1712,13 +1723,20 @@
       </div>
       <div class="contact-grid">
         <article class="contact-card">
-          <h3>Call Coach Siddhesh</h3>
-          <p><a id="contactPhone" href="tel:+919325586546">93255 86546</a></p><a id="contactCall" class="contact-call"
-            href="tel:+919325586546">Call now</a>
+          <h3>Academy address</h3>
+          <p id="contactAddress">Sindi Panchayat Hall, Camp, Nashik 422401</p>
         </article>
         <article class="contact-card">
-          <h3>Academy address</h3>
-          <p id="contactAddress">Sindi Panchayat Hall, Camp, Nashik</p>
+          <h3>Class timing</h3>
+          <p id="classTiming">5:45 PM – 7:15 PM</p>
+        </article>
+        <article class="contact-card">
+          <h3>Call Coach Siddhesh</h3>
+          <p><a id="contactPhone" href="tel:+919325586546">93255 86546</a> / <a id="contactPhone2" href="tel:+917387202577">73872 02577</a></p>
+          <div class="contact-actions">
+            <a id="contactCall" class="contact-call" href="tel:+919325586546">Call 93255 86546</a>
+            <a id="contactCall2" class="contact-call" href="tel:+917387202577">Call 73872 02577</a>
+          </div>
         </article>
       </div>
     </div>
@@ -1748,7 +1766,9 @@
         if (c.coachName) { document.getElementById('coachNameHeading').textContent = 'Coach ' + c.coachName; document.getElementById('coachNameCard').textContent = c.coachName; }
         if (c.coachTitle) document.getElementById('coachTitle').textContent = c.coachTitle;
         if (c.coachBio) document.getElementById('coachBio').textContent = c.coachBio;
-        if (c.contactPhone) { const shown = c.contactPhone; const digits = shown.replace(/[^0-9+]/g, ''); const href = 'tel:' + (digits.startsWith('+') ? digits : '+91' + digits); document.getElementById('contactPhone').textContent = shown; document.getElementById('contactPhone').href = href; document.getElementById('contactCall').href = href; }
+        if (c.contactPhone) { const shown = c.contactPhone; const digits = shown.replace(/[^0-9+]/g, ''); const href = 'tel:' + (digits.startsWith('+') ? digits : '+91' + digits); document.getElementById('contactPhone').textContent = shown; document.getElementById('contactPhone').href = href; document.getElementById('contactCall').href = href; document.getElementById('contactCall').textContent = 'Call ' + shown; }
+        if (c.contactPhone2) { const shown2 = c.contactPhone2; const digits2 = shown2.replace(/[^0-9+]/g, ''); const href2 = 'tel:' + (digits2.startsWith('+') ? digits2 : '+91' + digits2); document.getElementById('contactPhone2').textContent = shown2; document.getElementById('contactPhone2').href = href2; document.getElementById('contactCall2').href = href2; document.getElementById('contactCall2').textContent = 'Call ' + shown2; }
+        if (c.classTiming) document.getElementById('classTiming').textContent = c.classTiming;
         if (c.address) document.getElementById('contactAddress').textContent = c.address;
         const { data: photos } = await client.from('gallery_photos').select('id,title,caption,image_path').eq('is_published', true).order('sort_order', { ascending: true }).order('created_at', { ascending: false }).limit(3);
         if (photos?.length) {
