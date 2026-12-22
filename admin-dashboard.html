@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#041645">
+  <title>Admin Dashboard | Prime Taekwondo</title><link rel="icon" type="image/png" href="logo-emblem.png">
+  <style>
+    :root{--night:#041645;--navy:#082468;--blue:#0057d9;--blue2:#1d86f0;--sky:#5eb0ff;--gold:#f5c518;--ink:#071940;--muted:#4d6185;--line:#d2dff0;--green:#18794e}
+    *{box-sizing:border-box}body{margin:0;background:#f2f6fd;color:var(--ink);font:15px/1.5 Arial,sans-serif}.layout{min-height:100vh;display:grid;grid-template-columns:245px 1fr}.side{background:linear-gradient(180deg,#041645,#061f5e);color:white;padding:24px 17px;border-right:1px solid #1d86f033}.brand{display:flex;align-items:center;gap:10px;margin:0 5px 30px;text-decoration:none;color:#fff;font-weight:900}.brand img{width:46px;height:40px;object-fit:contain;filter:drop-shadow(0 2px 6px #5eb0ff44)}.brand span span{color:var(--sky)}.side small{display:block;color:#c0d4f5;font-size:9px;letter-spacing:.13em}.nav-label{color:#8faad6;font-size:10px;font-weight:900;letter-spacing:.15em;padding:0 11px;margin:20px 0 9px}.side a.nav,.side button.nav{display:block;width:100%;text-align:left;color:#d8e5fb;text-decoration:none;border:0;background:transparent;border-radius:8px;padding:11px;margin:4px 0;font:inherit;cursor:pointer}.side a.nav:hover,.side button.nav:hover,.side .active{background:#1d86f029;color:#fff}.side .active{border-left:3px solid var(--gold);padding-left:8px}.main{min-width:0}.top{height:73px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 clamp(18px,4vw,48px)}.top strong{font-size:16px;color:var(--night)}.top button{border:1px solid var(--line);background:white;border-radius:8px;padding:9px 13px;font-weight:800;cursor:pointer}.content{width:min(1120px,92%);margin:34px auto 70px}.heading{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:22px}.heading h1{font-size:29px;letter-spacing:-.03em;margin:0;color:var(--night)}.heading p{color:var(--muted);margin:4px 0 0}.button{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border:0;border-radius:8px;padding:11px 15px;background:linear-gradient(135deg,#1d86f0,#0047c2);color:#fff;font-weight:900;cursor:pointer;box-shadow:0 6px 16px #0057d933}.welcome{display:flex;align-items:center;gap:17px;padding:23px 25px;background:linear-gradient(115deg,#041645,#0c358f);border-radius:15px;border:1px solid #5eb0ff44;color:white;margin-bottom:20px;box-shadow:0 12px 30px #04164522}.welcome-icon{display:grid;place-items:center;width:57px;height:57px;border-radius:15px;background:#ffffff18;font-size:29px}.welcome h2{margin:0;font-size:20px}.welcome p{margin:3px 0 0;color:#cfe0fa;font-size:13px}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card{background:white;border:1px solid var(--line);border-top:3px solid var(--blue);border-radius:13px;padding:21px;box-shadow:0 8px 24px #0416450a}.card h3{font-size:16px;margin:0 0 7px;color:var(--night)}.card p{color:var(--muted);font-size:13px;margin:0 0 15px;line-height:1.55}.card a{color:var(--blue);font-weight:900;font-size:13px;text-decoration:none}.card a:hover{text-decoration:underline}.mini{font-size:25px;margin-bottom:9px}.status{margin:12px 0;padding:11px 13px;border-radius:8px;background:#fff4d1;color:#72540b;font-size:13px}.status.error{background:#fff0ef;color:#9b201b}.footnote{margin-top:18px;color:#5c7296;font-size:12px}.drawer-tip{padding:15px 17px;background:#fff;border:1px solid var(--line);border-radius:12px;margin-top:18px;font-size:13px;color:#415678}.drawer-tip strong{color:var(--night)}
+    @media(max-width:760px){.layout{grid-template-columns:1fr}.side{padding:11px 12px;display:flex;align-items:center;gap:6px;overflow:auto}.brand{margin:0 8px 0 0;min-width:max-content}.brand img{width:38px;height:34px}.nav-label{display:none}.side a.nav,.side button.nav{width:auto;min-width:max-content;margin:0;padding:9px}.side .active{padding-left:8px}.top{height:60px}.content{margin-top:24px}.cards{grid-template-columns:1fr}.heading{align-items:flex-start;flex-direction:column}.heading h1{font-size:25px}}
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="side"><a class="brand" href="index.html"><img src="logo-emblem.png" alt=""><span>PRIME <span>TAEKWONDO</span><small>ADMIN PORTAL</small></span></a><div class="nav-label">MENU</div><a class="nav active" href="admin-dashboard.html">Dashboard</a><a class="nav" href="admin-dashboard.html#website">Website & Gallery</a><a class="nav" href="index.html" target="_blank" rel="noopener">View public website ↗</a><button class="nav" id="signOut">Sign out</button></aside>
+    <div class="main"><header class="top"><strong>Admin Dashboard</strong><a href="index.html" target="_blank" rel="noopener" class="button">View website ↗</a></header>
+      <main class="content"><div class="heading"><div><h1>Welcome to Admin Portal</h1><p>Manage student applications, class progress and the public website.</p></div></div>
+        <div id="status" class="status" role="status">Checking Admin access…</div>
+        <section class="welcome"><div class="welcome-icon">🥋</div><div><h2>Academy website</h2><p>Update public homepage text and keep the training gallery current.</p></div></section>
+        <section id="website" class="cards">
+          <article class="card"><div class="mini">🥋</div><h3>Academy management</h3><p>Review login requests, maintain the student roster, schedule classes and track attendance and progress.</p><a href="academy-admin.html">Open Academy Dashboard →</a></article>
+          <article class="card"><div class="mini">🖥️</div><h3>Homepage updates</h3><p>Edit the main headline, introduction, Coach Siddhesh's details, contact number and address. Changes appear on the public website after saving.</p><a href="site-manager.html#homepage">Open Homepage Editor →</a></article>
+          <article class="card"><div class="mini">📸</div><h3>Public Gallery</h3><p>Add or remove training, event, class and award photos. Published photos are visible to everyone on the public site.</p><a href="site-manager.html#gallery">Manage Gallery →</a></article>
+        </section>
+        <div class="drawer-tip"><strong>Security:</strong> only the account marked as an Admin in Supabase can open these tools. The included static website uses Supabase for sign-in and shared updates.</div>
+        <p class="footnote">Student and parent pages now use Supabase accounts. New accounts see training records only after Admin approval.</p>
+      </main>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script>
+  <script>
+    const statusBox=document.getElementById('status');let client;
+    async function protectPage(){client=window.createPrimeSupabaseClient?.();if(!client){statusBox.textContent='Supabase setup is not finished. Follow the setup guide first.';statusBox.classList.add('error');return}
+      const {data:{session},error:sessionError}=await client.auth.getSession();if(sessionError){statusBox.textContent=`Session check failed: ${sessionError.message}. Refresh again or sign in again.`;statusBox.classList.add('error');return}if(!session){location.replace('admin-login.html');return}
+      const {data,error}=await client.rpc('is_site_admin');if(error){statusBox.textContent=`Admin access check failed: ${error.message}. Your session was kept; retry after checking Supabase.`;statusBox.classList.add('error');return}if(data!==true){await client.auth.signOut();location.replace('admin-login.html');return}
+      location.replace('academy-admin.html');
+    }
+    document.getElementById('signOut').addEventListener('click',async()=>{if(client)await client.auth.signOut();location.href='admin-login.html'});protectPage();
+  </script>
+</body>
+</html>
